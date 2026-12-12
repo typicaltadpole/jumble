@@ -80,6 +80,7 @@ def play():
     current_word_idx = 0
 
     render_state(target, user_input, completed_words, mappings)
+    start_time = time.perf_counter()
 
     try:
         while True:
@@ -139,6 +140,7 @@ def play():
             # Win condition when all words are completed
             if len(completed_words) == len(target_words):
                 print("\r\nSentence complete! Great job.", end="\r\n")
+                print(f"\r\nTime taken for this round: {time.perf_counter() - start_time: .2f}s")
                 break    
             
     except KeyboardInterrupt:
@@ -146,3 +148,4 @@ def play():
         
 if __name__ == '__main__':
     play()
+    
